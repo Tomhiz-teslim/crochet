@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OutsideTheBox – Handcrafted Crochet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:    #F5EFE6;
+      --clay:    #C4896A;
+      --rust:    #9B4E2E;
+      --cream:   #FBF7F2;
+      --ink:     #1E1610;
+      --muted:   #7A6A5A;
+      --thread:  #D4A97A;
+      --white:   #FFFFFF;
+      --radius:  14px;
+      --shadow:  0 4px 24px rgba(30,22,16,.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251,247,242,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(196,137,106,.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--rust);
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--rust); }
+    .nav-cta {
+      background: var(--clay);
+      color: var(--white) !important;
+      padding: .45rem 1.1rem;
+      border-radius: 50px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--rust) !important; }
+
+    /* hamburger */
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: .3s; }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.4rem; color: var(--ink); text-decoration: none; font-family: 'Playfair Display', serif; }
+    .mobile-close { position: absolute; top: 1.2rem; right: 5vw; background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 6rem 5vw 4rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(196,137,106,.18) 0%, transparent 70%),
+        var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(196,137,106,.06) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(196,137,106,.06) 40px);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--clay);
+      border: 1px solid var(--thread);
+      padding: .35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.6rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      color: var(--ink);
+      max-width: 820px;
+      margin: 0 auto 1.4rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--clay);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 2.4rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.8rem;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+    .btn-primary { background: var(--clay); color: var(--white); }
+    .btn-primary:hover { background: var(--rust); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid rgba(30,22,16,.2); }
+    .btn-outline:hover { border-color: var(--clay); color: var(--clay); }
+
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: bob 2s ease-in-out infinite;
+    }
+    .scroll-cue svg { width: 20px; opacity: .5; }
+    @keyframes bob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5vw; }
+
+    .section-label {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      color: var(--ink);
+      max-width: 540px;
+      margin-bottom: 1rem;
+    }
+    .section-body {
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 1rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--sand); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      aspect-ratio: 4/5;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--thread);
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-img-wrap img[src=""] {
+      display: none;
+    }
+    .about-img-wrap .img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--rust);
+      font-size: .85rem;
+      gap: .5rem;
+      opacity: .6;
+    }
+    .about-img-wrap img[src=""] + .img-placeholder { display: flex; }
+    .about-img-wrap img:not([src=""]) + .img-placeholder { display: none; }
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--clay);
+      color: var(--white);
+      font-size: .82rem;
+      font-weight: 500;
+      padding: .45rem 1rem;
+      border-radius: 50px;
+      margin-top: 1.6rem;
+    }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--cream); }
+    .products-header { text-align: center; margin-bottom: 3.5rem; }
+    .products-header .section-title, .products-header .section-body { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(30,22,16,.14); }
+
+    .card-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--sand);
+      position: relative;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
+    .card:hover .card-img img { transform: scale(1.04); }
+    .card-img img[src=""] { display: none; }
+    .card-img .img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--clay);
+      font-size: .82rem;
+      gap: .4rem;
+      opacity: .55;
+    }
+    .card-img img:not([src=""]) + .img-placeholder { display: none; }
+
+    .card-body { padding: 1.4rem; }
+    .card-tag {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: .4rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: .5rem;
+    }
+    .card-desc {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ── WHY ── */
+    #why { background: var(--sand); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .why-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1.6rem;
+      box-shadow: var(--shadow);
+    }
+    .why-icon {
+      font-size: 2.2rem;
+      margin-bottom: .9rem;
+      display: block;
+    }
+    .why-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+      color: var(--ink);
+    }
+    .why-card p { font-size: .88rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 1rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 1rem;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+    .contact-detail a { color: var(--clay); text-decoration: none; }
+    .contact-detail a:hover { text-decoration: underline; }
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--sand);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* form */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: .4rem; }
+    .field label { font-size: .82rem; font-weight: 500; color: var(--muted); letter-spacing: .04em; }
+    .field input,
+    .field textarea,
+    .field select {
+      padding: .75rem 1rem;
+      border: 1.5px solid rgba(30,22,16,.12);
+      border-radius: 10px;
+      background: var(--white);
+      font-size: .95rem;
+      font-family: inherit;
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      width: 100%;
+    }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--clay);
+      box-shadow: 0 0 0 3px rgba(196,137,106,.15);
+    }
+    .field textarea { resize: vertical; min-height: 130px; }
+
+    .form-submit { margin-top: .4rem; }
+    .btn-submit {
+      width: 100%;
+      background: var(--clay);
+      color: var(--white);
+      border: none;
+      padding: .85rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .btn-submit:hover { background: var(--rust); transform: translateY(-2px); }
+    .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .form-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: .9rem;
+      text-align: center;
+    }
+    .form-msg.success { background: #e8f5e9; color: #2e7d32; display: block; }
+    .form-msg.error   { background: #fdecea; color: #b71c1c; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 2.5rem 5vw;
+      font-size: .85rem;
+    }
+    footer .f-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: .6rem;
+      display: block;
+    }
+    footer a { color: var(--thread); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero { min-height: 80vh; }
+    }
+
+    /* ── THREAD DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0 5vw;
+      opacity: .25;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--clay);
+    }
+    .divider span { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">OutsideTheBox 🧶</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Order Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="openMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMenu()">×</button>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#products" onclick="closeMenu()">Collection</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#contact" onclick="closeMenu()">Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">Handcrafted in Lagos 🌿</span>
+    <h1>Crochet that lives<br /><em>outside the box</em></h1>
+    <p class="hero-sub">Handmade bikinis, stylish hats, and one-of-a-kind pieces stitched with care — each piece tells its own story.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-primary">Shop the Collection</a>
+      <a href="#contact" class="btn btn-outline">Request a Custom Piece</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<div class="divider"><span>🪡</span></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="./assets/1.JPG" alt="OutsideTheBox brand photo" />
+      <div class="img-placeholder">
+        <span style="font-size:2rem">🧶</span>
+        <span>Add brand photo here<br><code>src=""</code></span>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Woven with love, worn with confidence</h2>
+      <p class="section-body">OutsideTheBox was born from a passion for yarn and a desire to create wearable art that breaks convention. Every stitch is intentional — from the thread we choose to the way each piece drapes on your body.</p>
+      <p class="section-body" style="margin-top:1rem">Based in Lagos, we handcraft premium crochet bikinis, stylish hats, and bespoke fashion pieces made to order. If you can dream it, we can stitch it.</p>
+      <span class="about-badge">🧵 Made-to-order · Lagos, Nigeria</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>🪡</span></div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <span class="section-label">The Collection</span>
+    <h2 class="section-title">Pieces you won't find anywhere else</h2>
+    <p class="section-body">Each item is handmade and unique. To add a photo, set the <code>src</code> of each <code>&lt;img&gt;</code> tag to your image path.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/6.JPG" alt="Classic Crochet Bikini" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">👙</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Bikini</p>
+        <h3 class="card-title">Classic Crochet Bikini</h3>
+        <p class="card-desc">Our signature two-piece in a timeless stitch pattern. Available in any colour. Perfect for the beach or poolside.</p>
+      </div>
+    </div>
+
+    <!-- Card 2
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/7.JPG" alt="Triangle Tie Bikini" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">👙</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Bikini</p>
+        <h3 class="card-title">Triangle Tie Bikini</h3>
+        <p class="card-desc">Adjustable triangle top with tie-side bottoms. Flattering on every body type and endlessly customisable.</p>
+      </div>
+    </div> -->
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/4.JPG" alt="Boho Fringe Bikini" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">👙</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Bikini</p>
+        <h3 class="card-title">Boho Fringe Bikini</h3>
+        <p class="card-desc">Festival-ready fringe detailing on both the top and bottoms. Makes heads turn wherever you go.</p>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/8.JPG" alt="High-Waist Crochet Bikini" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">👙</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Bikini</p>
+        <h3 class="card-title">High-Waist Bikini</h3>
+        <p class="card-desc">Retro-inspired high-waist bottoms paired with a bandeau or crop top. Chic, bold, and uniquely you.</p>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/11.jpeg" alt="Crochet  Hat" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">🎩</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Hat</p>
+        <h3 class="card-title">Crochet Sun Hat</h3>
+        <p class="card-desc">Wide-brim sun hat handstitched in natural tones. The perfect beach companion to complete your look.</p>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/7.JPG" alt="Custom Crochet Piece" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">✨</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Custom Order</p>
+        <h3 class="card-title">Your Custom Piece</h3>
+        <p class="card-desc">Have a specific design in mind? We bring your ideas to life. Reach out and let's create something together.</p>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/3.JPG" alt="Crochet Bikini" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">👙</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Bikini</p>
+        <h3 class="card-title"> Bikini</h3>
+        <p class="card-desc">Elegant halter neck top with matching bottoms. Gives a sleek, elongated silhouette — great for all body shapes.</p>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/4.JPG" alt="Crochet Bandeau Bikini" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">👙</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Bikini</p>
+        <h3 class="card-title">Bandeau Bikini Set</h3>
+        <p class="card-desc">Strapless bandeau top with low-rise bottoms. Minimalist and effortlessly stylish — leave no tan lines.</p>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/5.JPG" alt="Crochet Beret Hat" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">🎩</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Hat</p>
+        <h3 class="card-title">Crochet Beret</h3>
+        <p class="card-desc">A chic handcrafted beret that pairs with any outfit. Available in solid colours or mixed yarn for a playful look.</p>
+      </div>
+    </div>
+
+    <!-- Card 10 -->
+    <div class="card">
+      <div class="card-img">
+        <img src="./assets/9.JPG" alt="Crochet Cover-Up" />
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem">🌊</span>
+          <span>Add photo</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Cover-Up</p>
+        <h3 class="card-title">Beach Cover-Up</h3>
+        <p class="card-desc">An open-weave crochet cover-up that drapes beautifully over your bikini. Beach to bar without changing.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"><span>🪡</span></div>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="text-align:center; margin-bottom:0">
+    <span class="section-label">Why OutsideTheBox</span>
+    <h2 class="section-title" style="margin:0 auto 0">What makes our pieces special</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🎨</span>
+      <h3>Any Colour You Want</h3>
+      <p>Every piece is made to order — just tell us your preferred colours and we'll match them perfectly.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📐</span>
+      <h3>Custom Sizing</h3>
+      <p>No standard sizes here. We stitch to your measurements so every piece fits like it was made for you — because it was.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🤲</span>
+      <h3>100% Handmade</h3>
+      <p>Every stitch is done by hand with love and intention. No machines, no shortcuts.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🚚</span>
+      <h3>Lagos Delivery</h3>
+      <p>We deliver across Lagos and can arrange shipping to other Nigerian states and beyond.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>🪡</span></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <span class="section-label">Get in Touch</span>
+      <h2>Let's make something<br /><em style="font-family:'Playfair Display',serif;color:var(--clay)">beautiful</em> together</h2>
+      <p class="section-body" style="margin: 1rem 0 2rem">Have a design in mind? Want to know what's in stock? Drop us a message and we'll get back to you within 24 hours.</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div><a href="tel:08114270262">0811 427 0262</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div><a href="tel:07055877053">0705 587 7053</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div><a href="mailto:outsidethebox1965@gmail.com">outsidethebox1965@gmail.com</a></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>Lagos, Nigeria</div>
+      </div>
+    </div>
+
+    <!-- FORM — sends via Formspree. Replace YOUR_FORM_ID below after signing up at formspree.io -->
+    <div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Ada Okafor" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="08012345678" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="ada@email.com" required />
+        </div>
+        <div class="field">
+          <label for="interest">I'm interested in…</label>
+          <select id="interest" name="interest">
+            <option value="">Pick a product</option>
+            <option>Classic Crochet Bikini</option>
+            <option>Triangle Tie Bikini</option>
+            <option>Boho Fringe Bikini</option>
+            <option>High-Waist Bikini</option>
+            <option>Crochet Sun Hat</option>
+            <option>Custom Piece</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us your colour preference, size, or any custom design idea…" required></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-submit" id="submitBtn">Send Message 🧶</button>
+        </div>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-brand">OutsideTheBox 🧶</span>
+  <p>Handcrafted crochet — Lagos, Nigeria</p>
+  <p style="margin-top:.4rem">
+    <a href="tel:08114270262">0811 427 0262</a> · 
+    <a href="tel:07055877053">0705 587 7053</a> · 
+    <a href="mailto:outsidethebox1965@gmail.com">outsidethebox1965@gmail.com</a>
+  </p>
+  <p style="margin-top:1.2rem; font-size:.75rem; opacity:.4">© 2025 OutsideTheBox. All rights reserved.</p>
+</footer>
+
+<script>
+  // ── Mobile menu ──
+  function openMenu()  { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // ── Contact form via Formspree ──
+  // HOW TO ACTIVATE:
+  // 1. Go to https://formspree.io and create a free account
+  // 2. Create a new form → copy the form ID (looks like "xpzgkqab")
+  // 3. Replace YOUR_FORM_ID below with your actual ID
+  const FORMSPREE_ID = 'YOUR_FORM_ID';
+
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('formMsg');
+    msg.className = 'form-msg';
+    msg.style.display = 'none';
+
+    if (FORMSPREE_ID === 'YOUR_FORM_ID') {
+      // Demo mode — show success without sending
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      await new Promise(r => setTimeout(r, 900));
+      msg.textContent = '✅ Message received! (Set your Formspree ID to activate real sending.)';
+      msg.className = 'form-msg success';
+      btn.textContent = 'Send Message 🧶';
+      btn.disabled = false;
+      this.reset();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(this)
+      });
+      if (res.ok) {
+        msg.textContent = '✅ Message sent! We\'ll get back to you within 24 hours. 🧶';
+        msg.className = 'form-msg success';
+        this.reset();
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      msg.textContent = '❌ Something went wrong. Please call us directly or try again.';
+      msg.className = 'form-msg error';
+    }
+
+    btn.textContent = 'Send Message 🧶';
+    btn.disabled = false;
+  });
+</script>
+
+</body>
+</html>
